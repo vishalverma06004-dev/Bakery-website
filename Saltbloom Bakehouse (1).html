@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Saltbloom Bakehouse</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FBF9F6;--surface:#FFFFFF;--ink:#17223B;--muted:#5C6478;--line:#E6E1D8;
+  --butter:#F4C95D;--butter-ink:#17223B;--blush:#F6DEDF;--navy:#17223B;--on-navy:#FBF9F6;--ok:#2F7D57;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:"DM Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;--bg:#0F1524;--surface:#18203A;--ink:#F3EFE8;--muted:#A5ADC2;--line:#2A3556;--blush:#3A2B3C;--navy:#0A0F1C;--ok:#6FD0A0;}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0F1524;--surface:#18203A;--ink:#F3EFE8;--muted:#A5ADC2;--line:#2A3556;--blush:#3A2B3C;--navy:#0A0F1C;--ok:#6FD0A0;}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:var(--serif);font-weight:700;line-height:1.1;margin:0;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--butter);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+header.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:12px}
+.logo{font-family:var(--serif);font-weight:700;font-size:1.3rem;text-decoration:none;color:var(--ink)}
+.nav nav{display:flex;gap:22px}
+.nav nav a{color:var(--muted);text-decoration:none;font-weight:500;font-size:.95rem}
+.nav nav a:hover{color:var(--ink)}
+.cart-btn{background:var(--navy);color:var(--on-navy);border:0;border-radius:999px;padding:9px 16px;font-weight:700;display:flex;gap:8px;align-items:center}
+.cart-btn .n{background:var(--butter);color:var(--butter-ink);border-radius:999px;min-width:22px;height:22px;display:grid;place-items:center;font-size:.8rem;padding:0 6px}
+@media(max-width:640px){.nav nav{display:none}}
+
+.hero{background:var(--navy);color:var(--on-navy);overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:32px;align-items:center;padding-top:72px;padding-bottom:72px}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem)}
+.hero p{max-width:46ch;color:color-mix(in srgb,var(--on-navy) 78%,transparent);font-size:1.1rem;margin:20px 0 28px}
+.btn{display:inline-block;background:var(--butter);color:var(--butter-ink);border:0;border-radius:999px;padding:14px 26px;font-weight:700;text-decoration:none}
+.btn:hover{filter:brightness(1.05)}
+.btn.ghost{background:transparent;color:inherit;border:1.5px solid currentColor;margin-left:8px}
+.facts{display:flex;gap:28px;margin-top:36px;font-size:.92rem;color:color-mix(in srgb,var(--on-navy) 70%,transparent);flex-wrap:wrap}
+.facts b{display:block;color:var(--on-navy);font-size:1rem}
+.oven{position:relative;aspect-ratio:1;max-width:380px;margin-left:auto;width:100%}
+.oven .disc{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2C3B63,#1B2748 70%);border:1px solid #33426E}
+.oven span{position:absolute;display:grid;place-items:center;border-radius:50%;background:var(--blush);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+.oven .a{width:46%;height:46%;font-size:5rem;left:27%;top:24%;background:var(--butter)}
+.oven .b{width:26%;height:26%;font-size:2.6rem;left:6%;top:8%}
+.oven .c{width:24%;height:24%;font-size:2.4rem;right:4%;top:14%}
+.oven .d{width:25%;height:25%;font-size:2.4rem;right:12%;bottom:6%}
+.oven .e{width:22%;height:22%;font-size:2.2rem;left:12%;bottom:10%}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr;padding-top:48px;padding-bottom:48px}.oven{margin:0 auto;max-width:280px}}
+
+section{padding:72px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.sec-head p{color:var(--muted);margin:8px 0 0;max-width:52ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 16px;font-weight:500}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{height:150px;display:grid;place-items:center;font-size:4.2rem;background:var(--blush)}
+.card:nth-child(3n+2) .pic{background:color-mix(in srgb,var(--butter) 45%,var(--surface))}
+.card:nth-child(3n) .pic{background:color-mix(in srgb,#9CC5E8 40%,var(--surface))}
+.card .body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h3{font-size:1.2rem}
+.card p{margin:0;color:var(--muted);font-size:.93rem;flex:1}
+.card .row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:700;font-size:1.05rem}
+.tag{font-size:.78rem;color:var(--ok);font-weight:700}
+.add{background:var(--navy);color:var(--on-navy);border:0;border-radius:999px;padding:8px 16px;font-weight:700}
+.add:hover{background:var(--butter);color:var(--butter-ink)}
+
+.about{background:var(--surface);border-block:1px solid var(--line)}
+.about .cols{display:grid;grid-template-columns:1fr 1fr;gap:48px}
+.about h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.about p{color:var(--muted)}
+.hours{list-style:none;padding:0;margin:0}
+.hours li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.hours li span:last-child{color:var(--muted)}
+@media(max-width:760px){.about .cols{grid-template-columns:1fr;gap:28px}}
+footer{padding:36px 0;color:var(--muted);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.mosaic{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:150px;gap:14px}
+.mosaic figure{margin:0;border-radius:18px;background:var(--blush);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:8px}
+.mosaic figure:nth-child(3n+2){background:color-mix(in srgb,var(--butter) 45%,var(--surface))}
+.mosaic figure:nth-child(3n){background:color-mix(in srgb,#9CC5E8 40%,var(--surface))}
+.mosaic span{font-size:3.2rem;line-height:1}
+.mosaic figcaption{font-size:.85rem;color:var(--muted);font-weight:500}
+.mosaic .w2{grid-column:span 2;grid-row:span 2}.mosaic .w2 span{font-size:7rem}
+.mosaic .w3{grid-column:span 2}
+@media(max-width:700px){.mosaic{grid-template-columns:repeat(2,1fr)}}
+.cakes{background:var(--navy);color:var(--on-navy)}
+.cakegrid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.cakes h2{font-size:clamp(1.8rem,4vw,2.6rem)}
+.cakes p{color:color-mix(in srgb,var(--on-navy) 78%,transparent);max-width:46ch}
+.perks{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.perks li::before{content:"✓ ";color:var(--butter);font-weight:700}
+.cakeform{background:var(--surface);color:var(--ink);border-radius:22px;padding:22px;display:grid;gap:12px}
+.cakeform label{font-size:.85rem;color:var(--muted);display:grid;gap:4px}
+.cakeform input,.cakeform select,.cakeform textarea{font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);width:100%}
+.cakeform label.chk{display:flex;align-items:center;gap:8px;color:var(--ink);font-size:.92rem}
+.cakeform .chk input{width:18px;height:18px;padding:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.est{display:flex;justify-content:space-between;align-items:baseline;padding:12px 14px;background:var(--bg);border-radius:12px}
+.est b{font-family:var(--serif);font-size:1.5rem}
+@media(max-width:800px){.cakegrid{grid-template-columns:1fr;gap:28px}}
+.reviews{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.rev{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:22px}
+.rev .stars{color:#E0A100;letter-spacing:2px}
+.rev p{font-family:var(--serif);font-size:1.1rem;line-height:1.5;margin:10px 0 14px}
+.rev small{color:var(--muted)}
+/* cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(10,15,28,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:30}
+.scrim.on{opacity:1;pointer-events:auto}
+aside.drawer{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:var(--bg);z-index:31;transform:translateX(100%);transition:transform .25s ease;display:flex;flex-direction:column;border-left:1px solid var(--line);padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+aside.drawer.on{transform:none}
+.drawer header{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+.drawer h2{font-size:1.4rem}
+.x{background:none;border:0;color:var(--ink);font-size:1.6rem;line-height:1;padding:4px 8px}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.empty{text-align:center;color:var(--muted);padding:48px 12px}
+.line{display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.line .em{font-size:2rem;background:var(--blush);border-radius:12px;width:44px;height:44px;display:grid;place-items:center}
+.line small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+.qty button{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--ink)}
+.checkout{border-top:1px solid var(--line);padding:16px 20px;display:grid;gap:10px;background:var(--surface);max-height:62vh;overflow:auto}
+.checkout .two{gap:10px}
+.checkout label{font-size:.85rem;color:var(--muted);display:grid;gap:4px}
+.checkout input,.checkout select{font:inherit;padding:11px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.total{display:flex;justify-content:space-between;font-weight:700;font-size:1.1rem}
+.err{color:#C0392B;font-size:.85rem;min-height:1.2em;margin:0}
+.done{padding:40px 24px;text-align:center}
+.done .big{font-size:3.5rem}
+.done h3{font-size:1.6rem;margin:8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="nav"><div class="wrap">
+  <a class="logo" href="#top">Saltbloom</a>
+  <nav aria-label="Primary"><a href="#menu">Menu</a><a href="#gallery">Gallery</a><a href="#cakes">Custom cakes</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+  <button class="cart-btn" id="openCart" aria-label="Open cart">Cart <span class="n" id="count">0</span></button>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="wrap">
+  <div>
+    <h1>Baked at dawn, gone by noon.</h1>
+    <p>Slow-fermented sourdough, laminated croissants and small-batch cakes from a neighbourhood oven. Order ahead and pick up warm.</p>
+    <a class="btn" href="#menu">Order for pickup</a><a class="btn ghost" href="#visit">Find us</a>
+    <div class="facts"><div><b>6:30 am</b>First bake out</div><div><b>48 hours</b>Dough fermentation</div><div><b>Same day</b>Pickup slots</div></div>
+  </div>
+  <div class="oven" aria-hidden="true"><div class="disc"></div>
+    <span class="a">🥐</span><span class="b">🍞</span><span class="c">🧁</span><span class="d">🥖</span><span class="e">🍪</span></div>
+</div></div>
+
+<section id="menu"><div class="wrap">
+  <div class="sec-head">
+    <div><h2>Today’s bake</h2><p>Everything is made in small batches. Once a tray sells out, it’s gone until tomorrow.</p></div>
+    <div class="tabs" id="tabs" role="group" aria-label="Filter menu"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<section id="gallery"><div class="wrap">
+  <div class="sec-head"><div><h2>From the oven</h2><p>This week’s racks, trays and cooling boards.</p></div></div>
+  <div class="mosaic">
+    <figure class="w2"><span>🍞</span><figcaption>Morning bread rack</figcaption></figure>
+    <figure><span>🥐</span><figcaption>Laminating day</figcaption></figure>
+    <figure><span>🧁</span><figcaption>Cupcake tray</figcaption></figure>
+    <figure><span>🍰</span><figcaption>Cake of the week</figcaption></figure>
+    <figure><span>🥧</span><figcaption>Berry tarts</figcaption></figure>
+    <figure class="w3"><span>🍪</span><figcaption>Cookies, still warm</figcaption></figure>
+    <figure><span>🥖</span><figcaption>Baguettes</figcaption></figure>
+    <figure><span>🥨</span><figcaption>Pretzel twists</figcaption></figure>
+  </div>
+</div></section>
+
+<section class="cakes" id="cakes"><div class="wrap cakegrid">
+  <div>
+    <h2>Custom cakes, made to order</h2>
+    <p>Birthdays, weddings or a quiet Tuesday. Tell us what you’re celebrating and we’ll bake and decorate it. Please give us at least 2 days.</p>
+    <ul class="perks"><li>Eggless on request</li><li>Real butter, no premixes</li><li>Pickup from the bakehouse</li></ul>
+  </div>
+  <form class="cakeform" id="cakeform" novalidate>
+    <div class="two">
+      <label>Flavour<select id="cf"><option value="150">Dark chocolate</option><option value="130">Vanilla bean</option><option value="160">Red velvet</option><option value="170">Lemon and berry</option></select></label>
+      <label>Servings<select id="cs"><option value="6">6 people</option><option value="8" selected>8 people</option><option value="12">12 people</option><option value="20">20 people</option></select></label>
+    </div>
+    <label class="chk"><input type="checkbox" id="cd"> Fondant or hand-piped decoration (+₹300)</label>
+    <div class="two">
+      <label>Pickup date<input type="date" id="cdate"></label>
+      <label>Mobile number<input id="cph" inputmode="tel" autocomplete="tel" placeholder="10 digits"></label>
+    </div>
+    <label>Your name<input id="cn" autocomplete="name"></label>
+    <label>Message or design ideas<textarea id="cm" rows="3" placeholder="e.g. “Happy 30th, Riya”, pastel flowers"></textarea></label>
+    <div class="est"><span>Estimated price</span><b id="cest">₹0</b></div>
+    <p class="err" id="cerr" role="alert"></p>
+    <button class="btn" type="submit">Request this cake</button>
+  </form>
+</div></section>
+
+<section id="reviews"><div class="wrap">
+  <div class="sec-head"><div><h2>Kind words from the neighbourhood</h2><p>The best part of the job is hearing what ended up on your table.</p></div></div>
+  <div class="reviews">
+    <article class="rev"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>The sourdough is why I stopped buying bread anywhere else. You can hear the crust when you slice it.</p><small>Ananya, Gomti Nagar</small></article>
+    <article class="rev"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>Ordered the chocolate cake for my dad’s birthday. Rich, not too sweet, and it arrived perfect.</p><small>Rohan K.</small></article>
+    <article class="rev"><span class="stars" aria-label="5 out of 5 stars">★★★★★</span><p>Pickup was ready right on time, and the cardamom bun is dangerous. We now order twice a week.</p><small>Meera S.</small></article>
+  </div>
+</div></section>
+
+<section class="about" id="visit"><div class="wrap cols">
+  <div>
+    <h2>A small oven with big patience.</h2>
+    <p>We mill part of our flour, feed our starter twice a day and let every loaf rest overnight. Nothing is rushed, and nothing is made with shortcuts or preservatives.</p>
+    <p>14 Hazratganj Lane, Lucknow<br>hello@saltbloom.example · +91 98765 43210</p>
+  </div>
+  <div>
+    <h3 style="margin-bottom:8px">Opening hours</h3>
+    <ul class="hours">
+      <li><span>Monday to Friday</span><span>7:00 am – 8:00 pm</span></li>
+      <li><span>Saturday</span><span>6:30 am – 9:00 pm</span></li>
+      <li><span>Sunday</span><span>8:00 am – 6:00 pm</span></li>
+    </ul>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 Saltbloom Bakehouse</span><span>Sample menu, prices and reviews for demonstration.</span></div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Your order" aria-hidden="true">
+  <header><h2>Your order</h2><button class="x" id="closeCart" aria-label="Close cart">×</button></header>
+  <div class="items" id="items"></div>
+  <form class="checkout" id="checkout" novalidate>
+    <div class="total"><span>Total</span><span id="total">₹0</span></div>
+    <label>Name<input id="name" autocomplete="name" placeholder="Who’s collecting?"></label>
+    <label>Mobile number<input id="phone" inputmode="tel" autocomplete="tel" placeholder="10 digits, for pickup updates"></label>
+    <div class="two"><label>Pickup day<select id="day"><option>Today</option><option>Tomorrow</option></select></label><label>Pickup time<select id="slot"></select></label></div>
+    <label>Note for the bakers (optional)<input id="note" placeholder="Allergies, slicing, candles"></label>
+    <label>Payment<select id="pay"><option>Pay at the counter</option><option>UPI at pickup</option></select></label>
+    <p class="err" id="err" role="alert"></p>
+    <button class="btn" type="submit">Place order</button>
+  </form>
+</aside>
+
+<script>
+const MENU=[
+ {id:1,n:"Country sourdough",d:"Crackling crust, open crumb, 48-hour ferment.",p:240,c:"Bread",e:"🍞",t:"Best seller"},
+ {id:2,n:"Seeded rye loaf",d:"Dense and nutty with sunflower and flax.",p:280,c:"Bread",e:"🥖"},
+ {id:3,n:"Butter croissant",d:"Ninety-six layers of cultured butter.",p:120,c:"Pastries",e:"🥐",t:"Best seller"},
+ {id:4,n:"Pain au chocolat",d:"Dark chocolate batons in flaky dough.",p:140,c:"Pastries",e:"🥨"},
+ {id:5,n:"Cardamom bun",d:"Soft knot rolled in sugar and fresh cardamom.",p:110,c:"Pastries",e:"🍩"},
+ {id:6,n:"Berry tart",d:"Almond cream and seasonal berries.",p:190,c:"Pastries",e:"🥧"},
+ {id:7,n:"Vanilla bean cupcake",d:"Light sponge with whipped vanilla frosting.",p:95,c:"Cakes",e:"🧁"},
+ {id:8,n:"Dark chocolate cake",d:"Four layers, salted ganache. Serves 8.",p:1250,c:"Cakes",e:"🍰",t:"Order a day ahead"},
+ {id:9,n:"Brown butter cookie",d:"Chewy centre, sea salt on top.",p:85,c:"Cookies",e:"🍪"},
+ {id:10,n:"Oat and date cookie",d:"Wholegrain, lightly sweet, very filling.",p:80,c:"Cookies",e:"🍪"}
+];
+const cats=["All","Bread","Pastries","Cakes","Cookies"];
+let cat="All",cart=(()=>{try{const c=JSON.parse(localStorage.getItem("sb-cart")||"{}");return Object.fromEntries(Object.entries(c).filter(([k,v])=>MENU.some(m=>m.id==k)&&v>0))}catch(e){return{}}})();
+const $=s=>document.querySelector(s),inr=n=>"₹"+n.toLocaleString("en-IN"),esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+function renderTabs(){
+  $("#tabs").innerHTML=cats.map(c=>`<button class="tab" aria-pressed="${c===cat}" data-c="${c}">${c}</button>`).join("");
+}
+function renderGrid(){
+  $("#grid").innerHTML=MENU.filter(m=>cat==="All"||m.c===cat).map(m=>`
+   <article class="card"><div class="pic" aria-hidden="true">${m.e}</div>
+    <div class="body"><h3>${m.n}</h3>${m.t?`<span class="tag">${m.t}</span>`:""}<p>${m.d}</p>
+    <div class="row"><span class="price">${inr(m.p)}</span><button class="add" data-id="${m.id}" aria-label="Add ${m.n} to cart">Add</button></div></div></article>`).join("");
+}
+function renderCart(){
+  const ids=Object.keys(cart),count=ids.reduce((s,i)=>s+cart[i],0);
+  const total=ids.reduce((s,i)=>s+cart[i]*MENU.find(m=>m.id==i).p,0);
+  $("#count").textContent=count;$("#total").textContent=inr(total);
+  try{localStorage.setItem("sb-cart",JSON.stringify(cart))}catch(e){}
+  $("#items").innerHTML=ids.length?ids.map(i=>{const m=MENU.find(x=>x.id==i);return `
+   <div class="line"><div class="em" aria-hidden="true">${m.e}</div>
+    <div><strong>${m.n}</strong><div class="qty"><button data-q="-1" data-id="${i}" aria-label="Remove one">−</button><span>${cart[i]}</span><button data-q="1" data-id="${i}" aria-label="Add one">+</button></div></div>
+    <strong>${inr(m.p*cart[i])}</strong></div>`}).join(""):
+   `<div class="empty"><div style="font-size:2.6rem">🧺</div><p>Your basket is empty.<br>Add something fresh from today’s bake.</p></div>`;
+  $("#checkout").style.display=ids.length?"grid":"none";
+}
+function slots(){
+  const out=[],d=new Date();let h=$("#day").value==="Tomorrow"?8:d.getHours()+(d.getMinutes()>30?2:1);if(h<8)h=8;
+  for(;h<=19;h++){const hh=h%12||12,ap=h<12?"am":"pm";out.push(`${hh}:00 ${ap}`);out.push(`${hh}:30 ${ap}`);}
+  
+  $("#slot").innerHTML=out.length?out.map(s=>`<option>${s}</option>`).join(""):`<option value="">No slots left today</option>`;
+}
+$("#day").addEventListener("change",slots);
+function openCart(o){$("#drawer").classList.toggle("on",o);$("#scrim").classList.toggle("on",o);$("#drawer").setAttribute("aria-hidden",!o);if(o)slots();}
+
+$("#tabs").onclick=e=>{const b=e.target.closest(".tab");if(!b)return;cat=b.dataset.c;renderTabs();renderGrid();};
+$("#grid").onclick=e=>{const b=e.target.closest(".add");if(!b)return;const id=b.dataset.id;cart[id]=(cart[id]||0)+1;renderCart();b.textContent="Added ✓";setTimeout(()=>b.textContent="Add",900);};
+$("#items").onclick=e=>{const b=e.target.closest("[data-q]");if(!b)return;const id=b.dataset.id;cart[id]+=+b.dataset.q;if(cart[id]<=0)delete cart[id];renderCart();};
+$("#openCart").onclick=()=>openCart(true);$("#closeCart").onclick=$("#scrim").onclick=()=>openCart(false);
+document.addEventListener("keydown",e=>{if(e.key==="Escape")openCart(false)});
+$("#checkout").onsubmit=e=>{
+  e.preventDefault();const name=$("#name").value.trim();
+  const phone=$("#phone").value.replace(/\D/g,"").slice(-10);
+  if(!name){$("#err").textContent="Enter a name so we know who to hand your order to.";$("#name").focus();return;}
+  if(phone.length!==10){$("#err").textContent="Enter a 10-digit mobile number so we can reach you about your order.";$("#phone").focus();return;}
+  if(!$("#slot").value){$("#err").textContent="No pickup slots are left today. Choose Tomorrow instead.";$("#day").focus();return;}
+  const slot=$("#day").value+", "+$("#slot").value,pay=$("#pay").value,note=$("#note").value.trim(),total=$("#total").textContent,ref="SB"+Math.floor(1000+Math.random()*9000);
+  cart={};renderCart();
+  $("#items").innerHTML=`<div class="done"><div class="big">🥐</div><h3>Thanks, ${esc(name)}!</h3><p>Order ${ref} is confirmed for ${esc(slot)}. We’ll message ${esc(phone)} when it’s ready. ${esc(pay)}: ${total}.${note?` Note: ${esc(note)}.`:""}</p><button class="btn" id="again">Keep browsing</button></div>`;
+  $("#checkout").style.display="none";$("#err").textContent="";$("#name").value="";$("#phone").value="";$("#note").value="";
+  $("#again").onclick=()=>{openCart(false);renderCart();};
+};
+/* custom cakes */
+const CAKE=()=>{const p=+$("#cf").value*+$("#cs").value+($("#cd").checked?300:0);$("#cest").textContent=inr(p);return p};
+["cf","cs","cd"].forEach(i=>$("#"+i).addEventListener("change",CAKE));
+(()=>{const d=new Date();d.setDate(d.getDate()+2);const f=d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");$("#cdate").min=f;$("#cdate").value=f;CAKE();})();
+function cerr(m,id){$("#cerr").textContent=m;$(id).focus();}
+$("#cakeform").onsubmit=e=>{
+  e.preventDefault();
+  const n=$("#cn").value.trim(),ph=$("#cph").value.replace(/\D/g,"").slice(-10),dt=$("#cdate").value;
+  if(!n)return cerr("Enter your name so we know who to call.","#cn");
+  if(ph.length!==10)return cerr("Enter a 10-digit mobile number.","#cph");
+  if(!dt||dt<$("#cdate").min)return cerr("Pick a pickup date at least 2 days from today.","#cdate");
+  const est=CAKE();
+  $("#cakeform").innerHTML=`<div class="done"><div class="big">🎂</div><h3>Request received, ${esc(n)}!</h3><p>We’ll call ${esc(ph)} within a day to confirm the design and final price (estimate ${inr(est)}). Pickup date: ${esc(dt)}.</p></div>`;
+};
+renderTabs();renderGrid();renderCart();
+</script>
+</body>
+</html>
